@@ -11,8 +11,14 @@
 4. vi linearize-testnet.cfg ; edit rpcuser, rpcpass, rpcport and $HOME by real path
 5. aws configure
 6. `git config remote.origin.url https://$GITUSERNAME:$GITTOKEN@github.com/$GITPROJECT/$GITREPONAME`
-7. add scanner crontab `30 3 * * * cd $HOME/zoc-bootstrap && ./bootstrap.sh >genbootstrap.log 2>&1`
-8. add cleaner crontab `30 2 * * * cd $HOME/zoc-bootstrap && ./cleanbaks.sh >rmoldbootstrap.log 2>&1`
+7. add scanner crontab 
+```
+30 3 * * * cd $HOME/zoc-bootstrap && ./bootstrap.sh >genbootstrap.log 2>&1
+```
+8. add cleaner crontab
+```
+30 2 * * * cd $HOME/zoc-bootstrap && ./cleanbaks.sh >>rmoldbootstrap.log 2>&1
+```
 
 ## Aws config tips:
 Many times `aws s3 cp` fails with error:
